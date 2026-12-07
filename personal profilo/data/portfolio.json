@@ -1,0 +1,281 @@
+{
+  "profile": {
+    "name": "JAYASREE",
+    "monogram": "N",
+    "headline": "Interested in Full Stack Development and AI/ML related projects",
+    "roles": [
+      "Full-Stack Developer",
+      "AI & ML",
+      "Data Analyst"
+    ],
+    "availability": "Open to Internships",
+    "location": "Chennai, India",
+    "email": "njayasree033@gmail.com",
+    "phone": "+91 98765 43210",
+    "github": "https://github.com/njayasree08",
+    "linkedin": "https://www.linkedin.com/in/n-jayasree-86a274322/",
+    "website": "",
+    "bio": "I'm a Computer Science student Currently   pursuing AI&DA.\n\nI'm a  passionate to learn and work  about Data Analyst , Full Stack Development and AI/ML related project, and building practical projects that strengthen my analytical and technical skills.\n\nI'm currently seeking opportunities to learn, grow, and contribute in the field of AI/ML",
+    "quote": "",
+    "stats": [
+      {
+        "label": "Projects Shipped",
+        "value": 14,
+        "suffix": "+"
+      },
+      {
+        "label": "Internships",
+        "value": 2,
+        "suffix": ""
+      },
+      {
+        "label": "Core Technologies",
+        "value": 18,
+        "suffix": "+"
+      },
+      {
+        "label": "Academic GPA",
+        "value": 9.2,
+        "suffix": ""
+      }
+    ]
+  },
+  "experiences": [
+    {
+      "id": "exp-8a9cae1e",
+      "role": "Student",
+      "organization": "Sri  Ramachandra Institute Of Higher Education And Reserach",
+      "period": "Aug 2024 to July 2028",
+      "location": "Porur , Chennai",
+      "type": "Education",
+      "summary": "B Tech CSE AI&DA Student in SRET"
+    },
+    {
+      "id": "exp-4da82fd8",
+      "role": "Learner",
+      "organization": "Computer Center Institue",
+      "period": "May 2024 - July 2024",
+      "location": "Avadi , Chennai",
+      "type": "Education",
+      "summary": "Gain pratical Knowledge of C programming and Microsoft Excel ."
+    },
+    {
+      "id": "exp-2550744a",
+      "role": "Intern",
+      "organization": "Chimertech Private Limited",
+      "period": "Dec 2026 to Jan 2027",
+      "location": "Perambur, Tamil Nadu, India",
+      "type": "Internship",
+      "summary": ""
+    },
+    {
+      "id": "exp-0ef139d8",
+      "role": "Software Intern",
+      "organization": "Road Pilot Private Limited",
+      "period": "June 2025 to July 2025",
+      "location": "Online",
+      "type": "Internship",
+      "summary": "Contributed to the development and testing of Road Pilot, a web-based platform connecting truck drivers and recruiters using Java, HTML, and CSS. \nEnhanced overall application performance and user experience by collaborating on quick-turnaround code fixes and interface refinements."
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-77f2306c",
+      "title": "VecCompass — Interactive Word Embedding Playground",
+      "category": "Web",
+      "year": "2026",
+      "summary": "VecCompass is a full-stack interactive playground for training, exploring, and visualizing semantic word vector spaces learned using Continuous Bag of Words (CBOW) and Skip-gram architectures with Negative Sampling.",
+      "tags": [
+        "Python",
+        "Frontend"
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/njayasree08/VecCompass-CBOW-and-Skip-gram-",
+      "featured": false
+    },
+    {
+      "id": "proj-1",
+      "title": "Radio Graphic Imging",
+      "category": "AI & Web",
+      "year": "2025",
+      "summary": "The CNN model analyses the image and predicts possible diseases with probability scores. Finally, the system displays the predicted disease, confidence percentage and severity category.",
+      "tags": [
+        "Python",
+        "Flask",
+        "Frontend"
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/njayasree08/RadioGraphicImging",
+      "featured": true
+    },
+    {
+      "id": "proj-2",
+      "title": "Privacy_FerderateLearning_XAI",
+      "category": "AI & Web",
+      "year": "2026",
+      "summary": "Clinical ML for heart disease needs patient data pooled on one server  and often relies on black-box models clinicians cannot interpret.  Combines federated learning  with explainable AI.  A stacking ensemble  reached about 91% accuracy .",
+      "tags": [
+        "pandas",
+        "NumPy",
+        "SHAP",
+        "LIME"
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/njayasree08/HeartDisease_Privacy_FerderateLearning_XAI",
+      "featured": true
+    },
+    {
+      "id": "proj-3",
+      "title": "Social Media Influencer Marketing Optimization",
+      "category": "Web",
+      "year": "2025",
+      "summary": "Full-stack ML application implementing 3 machine learning models for influencer marketing optimization.",
+      "tags": [
+        "Linear Regression",
+        "Logistic Regression",
+        "K Means"
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/njayasree08/SocialMediaMarketingInfluncer",
+      "featured": false
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill-4",
+      "name": "HTML, Modern CSS and JavaScript",
+      "category": "Frontend",
+      "level": 87
+    },
+    {
+      "id": "skill-6",
+      "name": "Operating system , Computer Networks",
+      "category": "Systems (Theory knowlegde)",
+      "level": 70
+    },
+    {
+      "id": "skill-4ab4e8e8",
+      "name": "Python , C",
+      "category": "Coding Languages",
+      "level": 70
+    },
+    {
+      "id": "skill-391ddc0a",
+      "name": "MsOffice , Excel",
+      "category": "Microsoft Work",
+      "level": 85
+    },
+    {
+      "id": "skill-65fd6a02",
+      "name": "Git hub , Vs code",
+      "category": "Tools Known and Used",
+      "level": 85
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc-a93d8d4d",
+      "title": "Microsoft office , Excel and C programming",
+      "category": "Certificate",
+      "issuer": "Computer Center",
+      "issuedDate": "August 2024",
+      "description": "Basic knowledge gain about Excel and C programming",
+      "originalName": "Computer.pdf",
+      "storedName": "1796627306582-d33061-Computer.pdf",
+      "mimeType": "application/pdf",
+      "size": 257202,
+      "uploadedAt": "2026-12-07T07:08:26.766Z"
+    },
+    {
+      "id": "doc-7459d0d9",
+      "title": "Full Stack Development MasterClass",
+      "category": "Certificate",
+      "issuer": "Novi  Tech Private Limited",
+      "issuedDate": "July 2026",
+      "description": "",
+      "originalName": "FSD_30_Days.pdf",
+      "storedName": "1796626708993-954aab-FSD_30_Days.pdf",
+      "mimeType": "application/pdf",
+      "size": 246124,
+      "uploadedAt": "2026-12-07T06:58:29.306Z"
+    },
+    {
+      "id": "doc-f9bdbea0",
+      "title": "Data Analyst MasterClass",
+      "category": "Certificate",
+      "issuer": "Novi Tech Private Limited",
+      "issuedDate": "June 2026",
+      "description": "",
+      "originalName": "DA_30_Days.pdf",
+      "storedName": "1796626637840-340a69-DA_30_Days.pdf",
+      "mimeType": "application/pdf",
+      "size": 234366,
+      "uploadedAt": "2026-12-07T06:57:18.146Z"
+    },
+    {
+      "id": "doc-ca189a65",
+      "title": "Research Day",
+      "category": "Certificate",
+      "issuer": "Sri Ramachandra Institute Of Higher Education And Research",
+      "issuedDate": "Jan 2026",
+      "description": "Did  small presentation for Reserarch Day",
+      "originalName": "Research_Day.pdf",
+      "storedName": "1796626535337-85ae65-Research_Day.pdf",
+      "mimeType": "application/pdf",
+      "size": 85215,
+      "uploadedAt": "2026-12-07T06:55:35.753Z"
+    },
+    {
+      "id": "doc-a30e8176",
+      "title": "Semester Statement",
+      "category": "Academic Transcript",
+      "issuer": "",
+      "issuedDate": "",
+      "description": "",
+      "originalName": "Semester.pdf",
+      "storedName": "1796626429176-6e5f32-Semester.pdf",
+      "mimeType": "application/pdf",
+      "size": 67136,
+      "uploadedAt": "2026-12-07T06:53:49.429Z"
+    },
+    {
+      "id": "doc-58bd561a",
+      "title": "Resume",
+      "category": "Resume / CV",
+      "issuer": "",
+      "issuedDate": "",
+      "description": "",
+      "originalName": "Internship_Resume_Template.pdf",
+      "storedName": "1796626380271-449fce-Internship_Resume_Template.pdf",
+      "mimeType": "application/pdf",
+      "size": 229320,
+      "uploadedAt": "2026-12-07T06:53:00.366Z"
+    },
+    {
+      "id": "doc-54f82339",
+      "title": "Summer Internship 2025",
+      "category": "Internship Offer Letter",
+      "issuer": "Road Pliot Private Limited",
+      "issuedDate": "August 2025",
+      "description": "Contributed to the development and testing of Road Pilot, a web-based platform connecting truck drivers and recruiters using Java, HTML, and CSS.  Enhanced overall application performance and user experience by collaborating on quick-turnaround code fixes and interface refinements.",
+      "originalName": "Road_pilot.jpg",
+      "storedName": "1796626344916-1e48fc-Road_pilot.jpg",
+      "mimeType": "image/jpeg",
+      "size": 48551,
+      "uploadedAt": "2026-12-07T06:52:25.036Z"
+    },
+    {
+      "id": "doc-02a7a9c5",
+      "title": "Winter Internship 2026",
+      "category": "Internship Offer Letter",
+      "issuer": "Chimertech Private Limited",
+      "issuedDate": "Dec 3",
+      "description": "",
+      "originalName": "N_JAYASREE_Offer_Letter.pdf",
+      "storedName": "1796625543755-25c3e8-N_JAYASREE_Offer_Letter.pdf",
+      "mimeType": "application/pdf",
+      "size": 207231,
+      "uploadedAt": "2026-12-07T06:39:04.107Z"
+    }
+  ]
+}

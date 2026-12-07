@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Portfolio — Modern & Classic Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Preloader Curtain -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div id="preloader-monogram" class="preloader-monogram">AM</div>
+      <div class="preloader-bar"><span></span></div>
+      <p class="preloader-caption">CURATING PORTFOLIO</p>
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Subtle Pointer Spotlight -->
+  <div id="cursor-spotlight" class="cursor-spotlight" aria-hidden="true"></div>
+
+  <!-- Header Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand" aria-label="Home">
+        <span class="brand-seal" id="nav-monogram">AM</span>
+        <span class="brand-text">
+          <strong id="nav-name">Alex Morgan</strong>
+          <small>Portfolio</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#vault-slide" class="nav-link nav-link-vault">
+          <span class="pulse-dot-sm"></span>
+          Offer Letters &amp; Slide
+        </a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          title="Toggle Dark / Classic Ivory Theme"
+          aria-label="Toggle color theme"
+        >
+          <span class="theme-icon-dark" aria-hidden="true">☀</span>
+          <span class="theme-icon-light" aria-hidden="true">☾</span>
+        </button>
+
+        <!-- Viewer / Owner Access Controls -->
+        <div id="role-controls" class="role-controls">
+          <span id="mode-badge" class="mode-badge mode-viewer" title="Current access level">
+            <span class="mode-dot"></span>
+            <span id="mode-badge-text">Viewer Mode</span>
+          </span>
+
+          <button id="btn-owner-login" class="btn btn-outline btn-sm" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>Owner</span>
+          </button>
+
+          <button
+            id="btn-preview-toggle"
+            class="btn btn-ghost btn-sm hidden"
+            type="button"
+            title="Preview how a public viewer sees this portfolio"
+          >
+            Preview Viewer
+          </button>
+
+          <button
+            id="btn-passcode-settings"
+            class="icon-btn hidden"
+            type="button"
+            title="Change Owner Passcode"
+            aria-label="Security settings"
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.4 1.11H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+
+          <button id="btn-owner-logout" class="btn btn-outline btn-sm hidden" type="button">
+            Lock
+          </button>
+        </div>
+
+        <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="Open menu">
+          ☰
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Owner Active Banner (Shown only when actively editing as Owner) -->
+  <div id="owner-ribbon" class="owner-ribbon hidden">
+    <div class="container owner-ribbon-inner">
+      <div class="owner-ribbon-info">
+        <span class="owner-pill">OWNER EDIT MODE</span>
+        <span>You have full permission to edit details, delete items, and upload internship offer letters or files.</span>
+      </div>
+      <div class="owner-ribbon-actions">
+        <button class="btn btn-gold btn-xs" id="btn-edit-profile-banner" type="button">Edit Profile &amp; Hero</button>
+        <button class="btn btn-ghost btn-xs" id="btn-jump-upload" type="button">Upload Offer Letter</button>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- 01. HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="availability-pill reveal-up">
+            <span class="beacon"></span>
+            <span id="hero-availability">Open to Internships &amp; Full-Time Roles</span>
+          </div>
+
+          <h1 class="hero-title reveal-up" style="--delay: 0.08s">
+            <span class="hero-kicker" id="hero-name">Alex Morgan</span>
+            <span class="hero-headline" id="hero-headline">
+              Crafting Resilient Software &amp; Thoughtful Digital Experiences
+            </span>
+          </h1>
+
+          <div class="hero-role-row reveal-up" style="--delay: 0.16s">
+            <span class="role-prefix">Currently focused on</span>
+            <span class="typewriter-wrap">
+              <span id="hero-role-rotator" class="role-rotator">Full-Stack Developer</span>
+              <span class="caret" aria-hidden="true"></span>
+            </span>
+          </div>
+
+          <p class="hero-bio reveal-up" id="hero-bio" style="--delay: 0.22s">
+            I bridge classic engineering fundamentals with modern product design.
+          </p>
+
+          <div class="hero-cta-group reveal-up" style="--delay: 0.28s">
+            <a href="#projects" class="btn btn-gold magnetic">
+              <span>Explore Selected Work</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#vault-slide" class="btn btn-outline magnetic">
+              <span>Offer Letters &amp; Files Slide</span>
+            </a>
+            <button id="btn-hero-edit" class="btn btn-ghost owner-only hidden" type="button">
+              ✎ Edit Profile
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal-scale" style="--delay: 0.2s">
+          <div class="atelier-card tilt-card" id="hero-monogram-card">
+            <div class="atelier-card-shine"></div>
+            <div class="atelier-top">
+              <span class="mono-tag">EDITION · 2026</span>
+              <span class="mono-tag" id="card-location">Bengaluru, India</span>
+            </div>
+            <div class="atelier-crest">
+              <div class="crest-ring crest-ring-outer"></div>
+              <div class="crest-ring crest-ring-inner"></div>
+              <span class="crest-monogram" id="card-monogram">AM</span>
+            </div>
+            <blockquote class="atelier-quote" id="hero-quote">
+              “Simplicity is the ultimate sophistication — in architecture, interface, and craft.”
+            </blockquote>
+            <div class="atelier-footer">
+              <div>
+                <span class="meta-label">Documents Ready</span>
+                <strong id="hero-doc-count">1 Verified File</strong>
+              </div>
+              <a href="#vault-slide" class="mini-link">Inspect Slide →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About">
+        <span>SCROLL</span>
+        <div class="scroll-cue-line"></div>
+      </a>
+    </section>
+
+    <!-- 02. ABOUT & METRICS -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div>
+            <span class="section-index">01 / PROFILE</span>
+            <h2 class="section-title">Classic Craft, Modern Execution</h2>
+          </div>
+          <button class="btn btn-outline btn-sm owner-only hidden" id="btn-about-edit" type="button">
+            ✎ Edit Bio &amp; Stats
+          </button>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-narrative glass-panel reveal-up">
+            <p class="lead-text" id="about-bio"></p>
+            <div class="about-links" id="about-social-links"></div>
+          </div>
+
+          <div class="stats-grid" id="stats-grid">
+            <!-- Dynamic animated counters -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. EXPERIENCE & INTERNSHIPS -->
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div>
+            <span class="section-index">02 / CHRONICLE</span>
+            <h2 class="section-title">Internships, Roles &amp; Education</h2>
+          </div>
+          <button class="btn btn-gold btn-sm owner-only hidden" id="btn-add-experience" type="button">
+            + Add Experience
+          </button>
+        </div>
+
+        <div class="timeline-wrapper">
+          <div class="timeline-spine" id="timeline-spine" aria-hidden="true"></div>
+          <div class="timeline-list" id="experience-list">
+            <!-- Dynamic timeline items -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. FEATURED PROJECTS -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div>
+            <span class="section-index">03 / SELECTED WORK</span>
+            <h2 class="section-title">Featured Projects</h2>
+          </div>
+          <div class="section-header-right">
+            <div class="filter-pills" id="project-filters"></div>
+            <button class="btn btn-gold btn-sm owner-only hidden" id="btn-add-project" type="button">
+              + Add Project
+            </button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Dynamic project cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. CREDENTIALS & INTERNSHIP OFFER LETTER SLIDE -->
+    <section id="vault-slide" class="section section-vault">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div>
+            <span class="section-index">04 / CREDENTIALS SLIDE</span>
+            <h2 class="section-title">Internship Offer Letters &amp; Document Vault</h2>
+            <p class="section-subtitle">
+              Swipe or step through verified offer letters, certificates, and supporting files.
+              <span id="vault-permission-note">Viewers can preview and download documents securely.</span>
+            </p>
+          </div>
+          <div class="section-header-right">
+            <div class="filter-pills" id="doc-filters"></div>
+          </div>
+        </div>
+
+        <!-- Owner-only Upload Slide Drawer -->
+        <div id="owner-upload-panel" class="upload-panel glass-panel owner-only hidden reveal-up">
+          <div class="upload-panel-header">
+            <div>
+              <span class="owner-pill">OWNER UPLOAD WORKSPACE</span>
+              <h3>Upload Internship Offer Letter or Other Files</h3>
+            </div>
+            <span class="mono-tag">Max 25 MB · PDF, PNG, JPG, SVG, DOCX, ZIP</span>
+          </div>
+
+          <form id="doc-upload-form" class="upload-form">
+            <label for="doc-file-input" id="dropzone" class="dropzone">
+              <input
+                type="file"
+                id="doc-file-input"
+                name="file"
+                accept=".pdf,.png,.jpg,.jpeg,.webp,.svg,.doc,.docx,.txt,.md,.zip"
+                hidden
+              />
+              <div class="dropzone-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+              </div>
+              <div class="dropzone-copy">
+                <strong id="dropzone-filename">Drag &amp; drop your offer letter or click to browse</strong>
+                <span>Supports PDF offer letters, scanned certificates, resumes, and archives</span>
+              </div>
+            </label>
+
+            <div class="upload-fields">
+              <div class="field">
+                <label for="upload-title">Document Title</label>
+                <input id="upload-title" type="text" placeholder="e.g., Summer 2026 Internship Offer Letter" required />
+              </div>
+              <div class="field">
+                <label for="upload-category">Category</label>
+                <select id="upload-category">
+                  <option value="Internship Offer Letter">Internship Offer Letter</option>
+                  <option value="Certificate">Certificate</option>
+                  <option value="Resume / CV">Resume / CV</option>
+                  <option value="Recommendation Letter">Recommendation Letter</option>
+                  <option value="Academic Transcript">Academic Transcript</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="upload-issuer">Company / Organization</label>
+                <input id="upload-issuer" type="text" placeholder="e.g., Horizon Labs Technologies" />
+              </div>
+              <div class="field">
+                <label for="upload-date">Issued Date</label>
+                <input id="upload-date" type="text" placeholder="e.g., May 2026" />
+              </div>
+              <div class="field field-full">
+                <label for="upload-description">Summary / Notes (Visible to Viewers)</label>
+                <input
+                  id="upload-description"
+                  type="text"
+                  placeholder="Brief description of the internship role, credential, or achievement"
+                />
+              </div>
+            </div>
+
+            <div class="upload-actions">
+              <button type="submit" id="btn-upload-submit" class="btn btn-gold">
+                Upload to Credentials Slide
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Interactive Presentation Slide Deck -->
+        <div class="slide-deck glass-panel reveal-up" tabindex="0" id="slide-deck" aria-label="Document Slide Deck">
+          <div class="slide-deck-topbar">
+            <div class="slide-counter">
+              <span class="mono-tag" id="slide-counter-text">SLIDE 01 / 01</span>
+              <span class="slide-hint">Use ← / → arrow keys or click slides below</span>
+            </div>
+            <div class="slide-nav-buttons">
+              <button id="btn-prev-slide" class="icon-btn" type="button" aria-label="Previous slide">←</button>
+              <button id="btn-next-slide" class="icon-btn" type="button" aria-label="Next slide">→</button>
+            </div>
+          </div>
+
+          <div class="slide-viewport" id="slide-viewport">
+            <div class="slide-track" id="slide-track">
+              <!-- Slides rendered dynamically -->
+            </div>
+          </div>
+
+          <div class="slide-dots" id="slide-dots"></div>
+          <div class="slide-thumbs" id="slide-thumbs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. SKILLS & CRAFT -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <div>
+            <span class="section-index">05 / CAPABILITIES</span>
+            <h2 class="section-title">Technical Craft &amp; Toolkit</h2>
+          </div>
+          <button class="btn btn-gold btn-sm owner-only hidden" id="btn-add-skill" type="button">
+            + Add Skill
+          </button>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <!-- Dynamic skill categories -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. CONTACT & FOOTER -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="contact-card glass-panel reveal-up">
+          <div class="contact-left">
+            <span class="section-index">06 / CONNECT</span>
+            <h2 class="section-title">Let’s Build Something Enduring</h2>
+            <p id="contact-availability-copy">
+              Available for software engineering internships, collaborative builds, and full-time conversations.
+            </p>
+          </div>
+          <div class="contact-right">
+            <div class="contact-item">
+              <span class="meta-label">Email</span>
+              <div class="contact-copy-row">
+                <a id="contact-email-link" href="mailto:alex.morgan@example.com">alex.morgan@example.com</a>
+                <button id="btn-copy-email" class="btn btn-outline btn-xs" type="button">Copy</button>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="meta-label">Location</span>
+              <strong id="contact-location">Bengaluru, India</strong>
+            </div>
+            <div class="contact-socials" id="contact-socials"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-seal brand-seal-sm" id="footer-monogram">AM</span>
+        <span>© <span id="footer-year">2026</span> <strong id="footer-name">Alex Morgan</strong>. Crafted with precision.</span>
+      </div>
+      <div class="footer-meta">
+        <span id="footer-access-text">Public Viewer Access (Read-Only)</span>
+        <button id="btn-footer-owner" class="link-btn" type="button">Owner Sign In</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: OWNER SIGN-IN -->
+  <div id="modal-login" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <div class="modal-backdrop" data-close-modal="modal-login"></div>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <div>
+          <span class="section-index">OWNER ACCESS</span>
+          <h3 id="login-title">Unlock Edit &amp; Upload Controls</h3>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="modal-login" aria-label="Close">✕</button>
+      </div>
+      <form id="login-form" class="modal-body">
+        <p class="modal-note">
+          Viewers only see a read-only portfolio. Enter your Owner Passcode to edit sections, delete items, or upload internship offer letters.
+        </p>
+        <div class="field">
+          <label for="login-passcode">Owner Passcode</label>
+          <input id="login-passcode" type="password" placeholder="Enter passcode" required autocomplete="current-password" />
+        </div>
+        <p class="helper-hint">Default initial passcode: <code>owner2026</code> (you can change it right after signing in).</p>
+        <p id="login-error" class="form-error hidden"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-login">Cancel</button>
+          <button type="submit" class="btn btn-gold">Unlock Owner Mode</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CHANGE PASSCODE -->
+  <div id="modal-passcode" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="passcode-title">
+    <div class="modal-backdrop" data-close-modal="modal-passcode"></div>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <div>
+          <span class="section-index">SECURITY</span>
+          <h3 id="passcode-title">Change Owner Passcode</h3>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="modal-passcode" aria-label="Close">✕</button>
+      </div>
+      <form id="passcode-form" class="modal-body">
+        <div class="field">
+          <label for="current-passcode">Current Passcode</label>
+          <input id="current-passcode" type="password" required />
+        </div>
+        <div class="field">
+          <label for="new-passcode">New Passcode (min 4 characters)</label>
+          <input id="new-passcode" type="password" minlength="4" required />
+        </div>
+        <p id="passcode-error" class="form-error hidden"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-passcode">Cancel</button>
+          <button type="submit" class="btn btn-gold">Update Passcode</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: DYNAMIC OWNER CMS EDITOR -->
+  <div id="modal-editor" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+    <div class="modal-backdrop" data-close-modal="modal-editor"></div>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="section-index" id="editor-kicker">OWNER EDITOR</span>
+          <h3 id="editor-title">Edit Item</h3>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="modal-editor" aria-label="Close">✕</button>
+      </div>
+      <form id="editor-form" class="modal-body">
+        <div id="editor-fields" class="editor-fields"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-editor">Cancel</button>
+          <button type="submit" class="btn btn-gold">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: DOCUMENT FULLSCREEN PREVIEW -->
+  <div id="modal-doc-preview" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="doc-preview-title">
+    <div class="modal-backdrop" data-close-modal="modal-doc-preview"></div>
+    <div class="modal-dialog modal-xl">
+      <div class="modal-header">
+        <div>
+          <span class="section-index" id="doc-preview-category">CREDENTIAL</span>
+          <h3 id="doc-preview-title">Document Preview</h3>
+        </div>
+        <div class="modal-header-actions">
+          <a id="doc-preview-download" href="#" class="btn btn-gold btn-sm" download>Download</a>
+          <button class="icon-btn" type="button" data-close-modal="modal-doc-preview" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="modal-body doc-preview-body" id="doc-preview-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRM DELETE -->
+  <div id="modal-confirm" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-backdrop" data-close-modal="modal-confirm"></div>
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <div>
+          <span class="section-index">CONFIRM ACTION</span>
+          <h3 id="confirm-title">Delete Item?</h3>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="modal-confirm" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message" class="modal-note">This action cannot be undone.</p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-modal="modal-confirm">Cancel</button>
+          <button type="button" id="btn-confirm-delete" class="btn btn-danger">Delete Permanently</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
