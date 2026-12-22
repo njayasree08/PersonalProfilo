@@ -6,8 +6,15 @@ const crypto = require('crypto');
 const PORT = Number(process.env.PORT) || 3000;
 const ROOT_DIR = __dirname;
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
-const DATA_DIR = path.join(ROOT_DIR, 'data');
-const UPLOADS_DIR = path.join(ROOT_DIR, 'uploads');
+const WRITE_DIR = process.env.VERCEL ? '/tmp' : ROOT_DIR;
+const DATA_DIR = path.join(WRITE_DIR, 'data');
+const UPLOADS_DIR = path.join(WRITE_DIR, 'uploads');
+
+// Vercel only allows writing to /tmp, so copy the saved content there
+if (process.env.VERCEL) {
+  fs.cpSync(path.join(ROOT_DIR, 'data'), DATA_DIR, { recursive: true, force: false });
+  fs.cpSync(path.join(ROOT_DIR, 'uploads'), UPLOADS_DIR, { recursive: true, force: false });
+}
 const PORTFOLIO_FILE = path.join(DATA_DIR, 'portfolio.json');
 const AUTH_FILE = path.join(DATA_DIR, 'auth.json');
 
@@ -39,7 +46,7 @@ const MIME_TYPES = {
 };
 
 function ensureDirs() {
-  for (const dir of [DATA_DIR, UPLOADS_DIR, PUBLIC_DIR]) {
+  for (const dir of [DATA_DIR, UPLOADS_DIR]) {
     if (!fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
@@ -73,7 +80,7 @@ function ensureAuthConfig() {
   const config = {
     salt,
     hash,
-    sessionSecret: crypto.randomBytes(32).toString('hex'),
+    sessionSecret: process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex'),
     updatedAt: new Date().toISOString()
   };
   fs.writeFileSync(AUTH_FILE, JSON.stringify(config, null, 2), 'utf8');
