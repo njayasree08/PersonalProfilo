@@ -1,0 +1,401 @@
+{
+  "profile": {
+    "name": "JAYASREE",
+    "monogram": "N",
+    "headline": "Passionate about AI/ML, Data Analytics and building practical projects",
+    "roles": [
+      "AI & ML",
+      "Data Analyst",
+      "Problem Solver"
+    ],
+    "availability": "Open to Internships",
+    "location": "Chennai, India",
+    "email": "njayasree033@gmail.com",
+    "phone": "+91 98765 43210",
+    "github": "https://github.com/njayasree08",
+    "linkedin": "https://www.linkedin.com/in/n-jayasree-86a274322/",
+    "website": "",
+    "photo": "",
+    "currently": {
+      "learning": "Android application basics & related work projects",
+      "aspiring": "DA — interested to work in FSD, AI domains"
+    },
+    "featuredRepos": [
+      "RadioGraphic",
+      "SocialMedia",
+      "HeartDisease"
+    ],
+    "bio": "I'm a Computer Science student currently pursuing AI & Data Analytics.\n\nI'm passionate about Data Analytics, AI/ML and building practical projects that strengthen my analytical and technical skills.\n\nI'm currently seeking opportunities to learn, grow, and contribute in the field of AI/ML.",
+    "quote": "Computer Science — passionate about AI/ML, data analytics and building practical projects",
+    "stats": [
+      {
+        "label": "Certificates",
+        "value": 4,
+        "suffix": "+"
+      },
+      {
+        "label": "Internships",
+        "value": 2,
+        "suffix": ""
+      },
+      {
+        "label": "CGPA",
+        "value": 9.2,
+        "suffix": ""
+      }
+    ]
+  },
+  "experiences": [
+    {
+      "id": "exp-2550744a",
+      "role": "Intern",
+      "organization": "Chimertech Private Limited",
+      "period": "Dec 2026 to Jan 2027",
+      "location": "Perambur, Tamil Nadu, India",
+      "type": "Internship",
+      "summary": ""
+    },
+    {
+      "id": "exp-0ef139d8",
+      "role": "Software Intern",
+      "organization": "Road Pilot Private Limited",
+      "period": "June 2025 to July 2025",
+      "location": "Online",
+      "type": "Internship",
+      "summary": "Contributed to the development and testing of Road Pilot, a web-based platform connecting truck drivers and recruiters using Java, HTML, and CSS. \nEnhanced overall application performance and user experience by collaborating on quick-turnaround code fixes and interface refinements."
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-77f2306c",
+      "title": "VecCompass — Interactive Word Embedding Playground",
+      "category": "Web",
+      "year": "2026",
+      "summary": "VecCompass is a full-stack interactive playground for training, exploring, and visualizing semantic word vector spaces learned using Continuous Bag of Words (CBOW) and Skip-gram architectures with Negative Sampling.",
+      "tags": [
+        "Python",
+        "Frontend"
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/njayasree08/VecCompass-CBOW-and-Skip-gram-",
+      "featured": false
+    },
+    {
+      "id": "proj-1",
+      "title": "Radio Graphic Imging",
+      "category": "AI & Web",
+      "year": "2025",
+      "summary": "The CNN model analyses the image and predicts possible diseases with probability scores. Finally, the system displays the predicted disease, confidence percentage and severity category.",
+      "tags": [
+        "Python",
+        "Flask",
+        "Frontend"
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/njayasree08/RadioGraphicImging",
+      "featured": true
+    },
+    {
+      "id": "proj-2",
+      "title": "FerderateLearning_XAI",
+      "category": "AI & Web",
+      "year": "2026",
+      "summary": "Clinical ML for heart disease needs patient data pooled on one server  and often relies on black-box models clinicians cannot interpret.  Combines federated learning  with explainable AI.  A stacking ensemble  reached about 91% accuracy .",
+      "tags": [
+        "pandas",
+        "NumPy",
+        "SHAP",
+        "LIME"
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/njayasree08/HeartDisease_Privacy_FerderateLearning_XAI",
+      "featured": true
+    },
+    {
+      "id": "proj-3",
+      "title": "Social Media Influencer Marketing Optimization",
+      "category": "Web",
+      "year": "2025",
+      "summary": "Full-stack ML application implementing 3 machine learning models for influencer marketing optimization.",
+      "tags": [
+        "Linear Regression",
+        "Logistic Regression",
+        "K Means"
+      ],
+      "liveUrl": "",
+      "repoUrl": "https://github.com/njayasree08/SocialMediaMarketingInfluncer",
+      "featured": false
+    }
+  ],
+  "skills": [
+    {
+      "id": "skill-4",
+      "name": "HTML, Modern CSS and JavaScript",
+      "category": "Frontend",
+      "level": 87
+    },
+    {
+      "id": "skill-6",
+      "name": "Operating system , Computer Networks",
+      "category": "Systems (Theory knowlegde)",
+      "level": 70
+    },
+    {
+      "id": "skill-4ab4e8e8",
+      "name": "Python , C",
+      "category": "Coding Languages",
+      "level": 70
+    },
+    {
+      "id": "skill-391ddc0a",
+      "name": "MsOffice , Excel",
+      "category": "Microsoft Work",
+      "level": 85
+    },
+    {
+      "id": "skill-65fd6a02",
+      "name": "Git hub , Vs code",
+      "category": "Tools Known and Used",
+      "level": 85
+    }
+  ],
+  "posts": [
+    {
+      "id": "post-1",
+      "title": "Why I Chose AI & Data Analytics",
+      "date": "Aug 2025",
+      "tags": [
+        "Career",
+        "AI/ML"
+      ],
+      "summary": "Notes on choosing the AI & DA branch and what I'm hoping to build with it.",
+      "body": "I chose the AI & Data Analytics branch because I wanted a degree that sits at the intersection of mathematics, software, and real-world problem solving.\n\nMost of my projects so far have been about taking a dataset or a model and asking: what decision does this actually change? From radiographic image classification to federated learning for clinical data, the pattern is the same — make the model explainable and the result trustworthy.\n\nAI&DA gave me the structure to go deep on theory while still shipping practical projects every semester."
+    },
+    {
+      "id": "post-4",
+      "title": "Core Concepts I'm Strengthening: DSA, OS, Deep Learning & Computer Systems",
+      "date": "Dec 2026",
+      "tags": [
+        "Fundamentals",
+        "CS Core"
+      ],
+      "summary": "The theory backbone behind every project — what I'm revisiting and why it matters.",
+      "body": "Strengthening theoretical knowledge about DSA, deep learning, operating systems, and computer networks."
+    }
+  ],
+  "meta": {
+    "visits": 11
+  },
+  "documents": [
+    {
+      "id": "doc-74ed5add",
+      "title": "Data to Dashboard",
+      "category": "Certificate",
+      "issuer": "Skill Course",
+      "issuedDate": "June 2026",
+      "description": "Three hours live session learn how to integrate Data to Power BI (attractive dashboard)",
+      "originalName": "Data_to_Power_BI.pdf",
+      "storedName": "1797871819533-54a1d8-Data_to_Power_BI.pdf",
+      "mimeType": "application/pdf",
+      "size": 61334,
+      "uploadedAt": "2026-12-21T16:50:19.551Z"
+    },
+    {
+      "id": "doc-f76aa45e",
+      "title": "SQL & Power BI",
+      "category": "Certificate",
+      "issuer": "NoviTech Private Limited",
+      "issuedDate": "June 2026",
+      "description": "Basic knowledge gain about SQL and integrate with Power BI to create attractive dashboard",
+      "originalName": "Sql_to_power_BI.pdf",
+      "storedName": "1797871482283-dc2aae-Sql_to_power_BI.pdf",
+      "mimeType": "application/pdf",
+      "size": 211273,
+      "uploadedAt": "2026-12-21T16:44:42.300Z"
+    },
+    {
+      "id": "doc-c6be7998",
+      "title": "Power BI",
+      "category": "Certificate",
+      "issuer": "NoviTect Private Limited",
+      "issuedDate": "Aug 2026",
+      "description": "Learn how to analyse data in power BI and create attractive Dashboard",
+      "originalName": "Power_BI.pdf",
+      "storedName": "1797871372708-0273d4-Power_BI.pdf",
+      "mimeType": "application/pdf",
+      "size": 234310,
+      "uploadedAt": "2026-12-21T16:42:52.732Z"
+    },
+    {
+      "id": "doc-47a9fbde",
+      "title": "Excel to powerBI",
+      "category": "Certificate",
+      "issuer": "NoviTect Private Limited",
+      "issuedDate": "June 2026",
+      "description": "Learn that how to integrate excel to power BI and create attractive dashbaord",
+      "originalName": "Excel_to_power_BI_-_2.pdf",
+      "storedName": "1797871254249-e8eda2-Excel_to_power_BI_-_2.pdf",
+      "mimeType": "application/pdf",
+      "size": 211341,
+      "uploadedAt": "2026-12-21T16:40:54.266Z"
+    },
+    {
+      "id": "doc-9397227b",
+      "title": "Essential excel skills",
+      "category": "Certificate",
+      "issuer": "NoviTect Private Limited",
+      "issuedDate": "July 2026",
+      "description": "",
+      "originalName": "Essential_excel_skills.pdf",
+      "storedName": "1797871151068-aaadf5-Essential_excel_skills.pdf",
+      "mimeType": "application/pdf",
+      "size": 211039,
+      "uploadedAt": "2026-12-21T16:39:11.108Z"
+    },
+    {
+      "id": "doc-ef841ca6",
+      "title": "Resume",
+      "category": "Resume / CV",
+      "issuer": "",
+      "issuedDate": "",
+      "description": "Resume",
+      "originalName": "Internship_Resume_Template.pdf",
+      "storedName": "1797871037239-4203c2-Internship_Resume_Template.pdf",
+      "mimeType": "application/pdf",
+      "size": 229320,
+      "uploadedAt": "2026-12-21T16:37:17.274Z"
+    },
+    {
+      "id": "doc-a93d8d4d",
+      "title": "Microsoft office , Excel and C programming",
+      "category": "Certificate",
+      "issuer": "Computer Center",
+      "issuedDate": "August 2024",
+      "description": "Basic knowledge gain about Excel and C programming",
+      "originalName": "Computer.pdf",
+      "storedName": "1796627306582-d33061-Computer.pdf",
+      "mimeType": "application/pdf",
+      "size": 257202,
+      "uploadedAt": "2026-12-07T07:08:26.766Z"
+    },
+    {
+      "id": "doc-7459d0d9",
+      "title": "Full Stack Development MasterClass",
+      "category": "Certificate",
+      "issuer": "Novi  Tech Private Limited",
+      "issuedDate": "July 2026",
+      "description": "",
+      "originalName": "FSD_30_Days.pdf",
+      "storedName": "1796626708993-954aab-FSD_30_Days.pdf",
+      "mimeType": "application/pdf",
+      "size": 246124,
+      "uploadedAt": "2026-12-07T06:58:29.306Z"
+    },
+    {
+      "id": "doc-f9bdbea0",
+      "title": "Data Analyst MasterClass",
+      "category": "Certificate",
+      "issuer": "Novi Tech Private Limited",
+      "issuedDate": "June 2026",
+      "description": "",
+      "originalName": "DA_30_Days.pdf",
+      "storedName": "1796626637840-340a69-DA_30_Days.pdf",
+      "mimeType": "application/pdf",
+      "size": 234366,
+      "uploadedAt": "2026-12-07T06:57:18.146Z"
+    },
+    {
+      "id": "doc-ca189a65",
+      "title": "Research Day",
+      "category": "Certificate",
+      "issuer": "Sri Ramachandra Institute Of Higher Education And Research",
+      "issuedDate": "Jan 2026",
+      "description": "Did  small presentation for Reserarch Day",
+      "originalName": "Research_Day.pdf",
+      "storedName": "1796626535337-85ae65-Research_Day.pdf",
+      "mimeType": "application/pdf",
+      "size": 85215,
+      "uploadedAt": "2026-12-07T06:55:35.753Z"
+    },
+    {
+      "id": "doc-a30e8176",
+      "title": "Semester Statement",
+      "category": "Academic Transcript",
+      "issuer": "",
+      "issuedDate": "",
+      "description": "",
+      "originalName": "Semester.pdf",
+      "storedName": "1796626429176-6e5f32-Semester.pdf",
+      "mimeType": "application/pdf",
+      "size": 67136,
+      "uploadedAt": "2026-12-07T06:53:49.429Z"
+    },
+    {
+      "id": "doc-02a7a9c5",
+      "title": "Internship 2026",
+      "category": "Internship Offer Letter",
+      "issuer": "Chimertech Private Limited",
+      "issuedDate": "Dec 2026",
+      "description": "Internship Offer Letter - Chimertech Private Limited",
+      "originalName": "N_JAYASREE_Offer_Letter.pdf",
+      "storedName": "1796625543755-25c3e8-N_JAYASREE_Offer_Letter.pdf",
+      "mimeType": "application/pdf",
+      "size": 207231,
+      "uploadedAt": "2026-12-07T06:39:04.107Z"
+    }
+  ],
+  "dashboards": [
+    {
+      "id": "dash-26b58086",
+      "title": "Sale Performance analyse",
+      "category": "Excel Dashboard",
+      "issuer": "Sales analyse",
+      "issuedDate": "2026",
+      "description": "",
+      "originalName": "Sale-powerbi.png",
+      "storedName": "1797873316913-2743fd-Sale-powerbi.png",
+      "mimeType": "image/png",
+      "size": 295515,
+      "uploadedAt": "2026-12-21T17:15:16.916Z"
+    },
+    {
+      "id": "dash-1e9dd535",
+      "title": "Hospital Dashbaord",
+      "category": "Power BI Dashboard",
+      "issuer": "Patient analyse",
+      "issuedDate": "2026",
+      "description": "",
+      "originalName": "Hospital-powerbi.png",
+      "storedName": "1797873266578-88c9dd-Hospital-powerbi.png",
+      "mimeType": "image/png",
+      "size": 327570,
+      "uploadedAt": "2026-12-21T17:14:26.582Z"
+    },
+    {
+      "id": "dash-bf8b92be",
+      "title": "Mini Excel",
+      "category": "Excel Dashboard",
+      "issuer": "Retail Sales",
+      "issuedDate": "2026",
+      "description": "",
+      "originalName": "Data-excel.png",
+      "storedName": "1797873224675-786781-Data-excel.png",
+      "mimeType": "image/png",
+      "size": 449204,
+      "uploadedAt": "2026-12-21T17:13:44.687Z"
+    },
+    {
+      "id": "dash-754630fc",
+      "title": "Student Performance Dashboard",
+      "category": "Excel Dashboard",
+      "issuer": "Student analyse dataset",
+      "issuedDate": "2026",
+      "description": "",
+      "originalName": "Student-excel.png",
+      "storedName": "1797873184000-fedee8-Student-excel.png",
+      "mimeType": "image/png",
+      "size": 184436,
+      "uploadedAt": "2026-12-21T17:13:04.009Z"
+    }
+  ]
+}
