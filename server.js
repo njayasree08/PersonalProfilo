@@ -12,8 +12,12 @@ const UPLOADS_DIR = path.join(WRITE_DIR, 'uploads');
 
 // Vercel only allows writing to /tmp, so copy the saved content there
 if (process.env.VERCEL) {
-  fs.cpSync(path.join(ROOT_DIR, 'data'), DATA_DIR, { recursive: true, force: false });
-  fs.cpSync(path.join(ROOT_DIR, 'uploads'), UPLOADS_DIR, { recursive: true, force: false });
+  try {
+    fs.cpSync(path.join(ROOT_DIR, 'data'), DATA_DIR, { recursive: true, force: false });
+    fs.cpSync(path.join(ROOT_DIR, 'uploads'), UPLOADS_DIR, { recursive: true, force: false });
+  } catch (err) {
+    console.error('Seed data copy skipped:', err.message);
+  }
 }
 const PORTFOLIO_FILE = path.join(DATA_DIR, 'portfolio.json');
 const AUTH_FILE = path.join(DATA_DIR, 'auth.json');
@@ -69,7 +73,12 @@ async function ensureRemoteData() {
     }
     if (aBlob) {
       const buf = await blobToBuffer(aBlob);
-      if (buf) remoteData.auth = JSON.parse(buf.toString('utf8'));
+      if (buf) {
+        remoteData.auth = JSON.parse(buf.toString('utf8'));
+        if (remoteData.auth && remoteData.auth.hash) {
+          authConfig = remoteData.auth;
+        }
+      }
     }
     // First run on Vercel: seed blobs from the repo files so later cold
     // starts read the same data even if /tmp was wiped.
