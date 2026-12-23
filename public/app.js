@@ -2142,10 +2142,28 @@
       initGitHub();
       initAndroidRepo();
     } catch (err) {
-      toast(`Failed to load portfolio: ${err.message}`, true);
+      showLoadError(err.message);
     } finally {
       dismissPreloader();
     }
+  }
+
+  function showLoadError(message) {
+    let el = document.getElementById('load-error-overlay');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'load-error-overlay';
+      el.innerHTML = `
+        <div class="load-error-card">
+          <div class="load-error-icon">!</div>
+          <h2>Portfolio failed to load</h2>
+          <p>The data service is temporarily unavailable. Retrying automatically…</p>
+          <button type="button" class="btn btn-primary" id="load-error-retry">Retry Now</button>
+        </div>`;
+      document.body.appendChild(el);
+      $('#load-error-retry').addEventListener('click', () => location.reload());
+    }
+    setTimeout(() => location.reload(), 12000);
   }
 
   document.addEventListener('DOMContentLoaded', init);

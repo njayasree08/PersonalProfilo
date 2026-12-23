@@ -3744,3 +3744,51 @@ body.pointer-active .cursor-spotlight {
     animation-duration: 30s;
   }
 }
+
+/* ---- LOAD ERROR OVERLAY (self-healing) ---- */
+#load-error-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background: var(--bg, #0b0d12);
+  padding: 1.5rem;
+}
+
+.load-error-card {
+  max-width: 420px;
+  text-align: center;
+  padding: 2.5rem 2rem;
+  border-radius: var(--radius-lg, 18px);
+  background: var(--surface-solid, #14171f);
+  border: 1px solid var(--border, #2a2f3a);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.load-error-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1.25rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.4);
+}
+
+.load-error-card h2 {
+  font-family: var(--font-display, inherit);
+  font-size: 1.4rem;
+  margin: 0 0 0.5rem;
+}
+
+.load-error-card p {
+  color: var(--text-muted, #9aa3b2);
+  font-size: 0.92rem;
+  margin: 0 0 1.5rem;
+  line-height: 1.55;
+}
