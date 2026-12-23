@@ -3659,8 +3659,27 @@ body.pointer-active .cursor-spotlight {
     gap: 0.6rem;
   }
 
+  .slide-thumbs {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .thumb-btn {
+    flex: 0 0 auto;
+    min-width: 210px;
+    scroll-snap-align: start;
+  }
+
   .doc-stage-preview iframe {
-    height: 300px;
+    height: 320px;
+  }
+
+  .doc-viewer-stage iframe,
+  .doc-viewer-stage img {
+    max-height: 60vh;
   }
 
   .doc-viewer-body {

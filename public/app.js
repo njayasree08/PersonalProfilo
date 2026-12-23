@@ -1010,7 +1010,7 @@
       return `<img src="${url}" alt="${escapeHtml(doc.title)}" loading="lazy" />`;
     }
     if (mime === 'application/pdf') {
-      return `<iframe src="${url}#view=FitH" title="${escapeHtml(doc.title)}"></iframe>`;
+      return `<iframe src="${url}#view=FitW" title="${escapeHtml(doc.title)}"></iframe>`;
     }
     const ext = (doc.originalName || 'FILE').split('.').pop().toUpperCase();
     return `
@@ -2009,7 +2009,14 @@
       }
 
       if (target.dataset.gotoSlide !== undefined) {
-        state.slideIndex = Number(target.dataset.gotoSlide);
+        const idx = Number(target.dataset.gotoSlide);
+        const docs = getFilteredDocs();
+        if (window.matchMedia('(max-width: 780px)').matches) {
+          const doc = docs[idx];
+          if (doc) openDocViewer(doc, docs);
+          return;
+        }
+        state.slideIndex = idx;
         updateSlidePosition();
         $('#slide-deck')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
