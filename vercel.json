@@ -1,7 +1,10 @@
 {
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" }
+  ],
   "functions": {
-    "server.js": {
-      "includeFiles": ["public/**", "data/**", "uploads/**"]
+    "api/index.js": {
+      "includeFiles": "{data,uploads}/**"
     }
   }
 }
