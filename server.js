@@ -12,98 +12,11 @@ const UPLOADS_DIR = path.join(WRITE_DIR, 'uploads');
 
 // Vercel only allows writing to /tmp, so copy the saved content there
 if (process.env.VERCEL) {
-  try {
-    fs.cpSync(path.join(ROOT_DIR, 'data'), DATA_DIR, { recursive: true, force: false });
-    fs.cpSync(path.join(ROOT_DIR, 'uploads'), UPLOADS_DIR, { recursive: true, force: false });
-  } catch (err) {
-    console.error('Seed data copy skipped:', err.message);
-  }
+  fs.cpSync(path.join(ROOT_DIR, 'data'), DATA_DIR, { recursive: true, force: false });
+  fs.cpSync(path.join(ROOT_DIR, 'uploads'), UPLOADS_DIR, { recursive: true, force: false });
 }
 const PORTFOLIO_FILE = path.join(DATA_DIR, 'portfolio.json');
 const AUTH_FILE = path.join(DATA_DIR, 'auth.json');
-
-// ---- VERCEL BLOB STORAGE (persistent storage for serverless) ----
-const IS_VERCEL = Boolean(process.env.VERCEL);
-const USE_REMOTE_STORE = IS_VERCEL && Boolean(process.env.BLOB_READ_WRITE_TOKEN);
-const BLOB_PORTFOLIO_KEY = 'data/portfolio.json';
-const BLOB_AUTH_KEY = 'data/auth.json';
-const BLOB_UPLOAD_PREFIX = 'uploads/';
-let blobModule = null;
-
-function getBlob() {
-  if (!blobModule) {
-    blobModule = require('@vercel/blob');
-  }
-  return blobModule;
-}
-
-const remoteData = { loaded: false, portfolio: null, auth: null };
-
-async function blobToBuffer(blob) {
-  if (blob.stream) {
-    const chunks = [];
-    const reader = blob.stream.getReader();
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      chunks.push(Buffer.from(value));
-    }
-    return Buffer.concat(chunks);
-  }
-  if (blob.downloadUrl) {
-    const res = await fetch(blob.downloadUrl);
-    if (!res.ok) return null;
-    return Buffer.from(await res.arrayBuffer());
-  }
-  return null;
-}
-
-async function ensureRemoteData() {
-  if (!USE_REMOTE_STORE || remoteData.loaded) return;
-  remoteData.loaded = true;
-  try {
-    const { get, put } = getBlob();
-    const [pBlob, aBlob] = await Promise.all([
-      get(BLOB_PORTFOLIO_KEY, { access: 'public' }).catch(() => null),
-      get(BLOB_AUTH_KEY, { access: 'public' }).catch(() => null)
-    ]);
-    if (pBlob) {
-      const buf = await blobToBuffer(pBlob);
-      if (buf) remoteData.portfolio = JSON.parse(buf.toString('utf8'));
-    }
-    if (aBlob) {
-      const buf = await blobToBuffer(aBlob);
-      if (buf) {
-        remoteData.auth = JSON.parse(buf.toString('utf8'));
-        if (remoteData.auth && remoteData.auth.hash) {
-          authConfig = remoteData.auth;
-        }
-      }
-    }
-    // First run on Vercel: seed blobs from the repo files so later cold
-    // starts read the same data even if /tmp was wiped.
-    if (!pBlob) {
-      const seeded = readPortfolio();
-      remoteData.portfolio = seeded;
-      await put(BLOB_PORTFOLIO_KEY, JSON.stringify(seeded, null, 2), {
-        access: 'public',
-        addRandomSuffix: false,
-        allowOverwrite: true,
-        contentType: 'application/json'
-      }).catch(() => {});
-    }
-    if (!aBlob && authConfig) {
-      await put(BLOB_AUTH_KEY, JSON.stringify(authConfig, null, 2), {
-        access: 'public',
-        addRandomSuffix: false,
-        allowOverwrite: true,
-        contentType: 'application/json'
-      }).catch(() => {});
-    }
-  } catch (err) {
-    console.error('Remote data init error:', err.message);
-  }
-}
 
 const SESSION_COOKIE_NAME = 'portfolio_owner_session';
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
@@ -286,29 +199,23 @@ function defaultPortfolioData() {
   };
 }
 
-function normalizePortfolio(parsed) {
-  if (!Array.isArray(parsed.documents)) parsed.documents = [];
-  if (!Array.isArray(parsed.experiences)) parsed.experiences = [];
-  if (!Array.isArray(parsed.projects)) parsed.projects = [];
-  if (!Array.isArray(parsed.skills)) parsed.skills = [];
-  if (!Array.isArray(parsed.posts)) parsed.posts = [];
-  if (!Array.isArray(parsed.dashboards)) parsed.dashboards = [];
-  if (!parsed.meta || typeof parsed.meta !== 'object') parsed.meta = { visits: 0 };
-  if (typeof parsed.meta.visits !== 'number') parsed.meta.visits = 0;
-  return parsed;
-}
-
 function readPortfolio() {
-  if (USE_REMOTE_STORE && remoteData.portfolio) {
-    return remoteData.portfolio;
-  }
   if (!fs.existsSync(PORTFOLIO_FILE)) {
     const seeded = defaultPortfolioData();
     fs.writeFileSync(PORTFOLIO_FILE, JSON.stringify(seeded, null, 2), 'utf8');
     return seeded;
   }
   try {
-    return normalizePortfolio(JSON.parse(fs.readFileSync(PORTFOLIO_FILE, 'utf8')));
+    const parsed = JSON.parse(fs.readFileSync(PORTFOLIO_FILE, 'utf8'));
+    if (!Array.isArray(parsed.documents)) parsed.documents = [];
+    if (!Array.isArray(parsed.experiences)) parsed.experiences = [];
+    if (!Array.isArray(parsed.projects)) parsed.projects = [];
+    if (!Array.isArray(parsed.skills)) parsed.skills = [];
+    if (!Array.isArray(parsed.posts)) parsed.posts = [];
+    if (!Array.isArray(parsed.dashboards)) parsed.dashboards = [];
+    if (!parsed.meta || typeof parsed.meta !== 'object') parsed.meta = { visits: 0 };
+    if (typeof parsed.meta.visits !== 'number') parsed.meta.visits = 0;
+    return parsed;
   } catch {
     const seeded = defaultPortfolioData();
     fs.writeFileSync(PORTFOLIO_FILE, JSON.stringify(seeded, null, 2), 'utf8');
@@ -316,94 +223,11 @@ function readPortfolio() {
   }
 }
 
-async function writePortfolio(data) {
-  if (USE_REMOTE_STORE) {
-    remoteData.portfolio = data;
-    try {
-      const { put } = getBlob();
-      await put(BLOB_PORTFOLIO_KEY, JSON.stringify(data, null, 2), {
-        access: 'public',
-        addRandomSuffix: false,
-        allowOverwrite: true,
-        contentType: 'application/json'
-      });
-    } catch (err) {
-      console.error('Blob write error:', err.message);
-    }
-    return;
-  }
+function writePortfolio(data) {
   fs.writeFileSync(PORTFOLIO_FILE, JSON.stringify(data, null, 2), 'utf8');
 }
 
-async function writeAuthConfig() {
-  if (USE_REMOTE_STORE) {
-    remoteData.auth = authConfig;
-    try {
-      const { put } = getBlob();
-      await put(BLOB_AUTH_KEY, JSON.stringify(authConfig, null, 2), {
-        access: 'public',
-        addRandomSuffix: false,
-        allowOverwrite: true,
-        contentType: 'application/json'
-      });
-    } catch (err) {
-      console.error('Blob auth write error:', err.message);
-    }
-    return;
-  }
-  fs.writeFileSync(AUTH_FILE, JSON.stringify(authConfig, null, 2), 'utf8');
-}
-
-async function saveUploadFile(storedName, data, mimeType) {
-  if (USE_REMOTE_STORE) {
-    const { put } = getBlob();
-    await put(`${BLOB_UPLOAD_PREFIX}${path.basename(storedName)}`, data, {
-      access: 'public',
-      addRandomSuffix: false,
-      allowOverwrite: false,
-      contentType: mimeType || 'application/octet-stream'
-    });
-    return;
-  }
-  fs.writeFileSync(path.join(UPLOADS_DIR, path.basename(storedName)), data);
-}
-
-async function readUploadFile(storedName) {
-  const safe = path.basename(storedName);
-  if (USE_REMOTE_STORE) {
-    try {
-      const { get } = getBlob();
-      const blob = await get(`${BLOB_UPLOAD_PREFIX}${safe}`, { access: 'public' });
-      if (blob) {
-        const buf = await blobToBuffer(blob);
-        if (buf) return buf;
-      }
-    } catch (err) {
-      console.error('Blob read error:', err.message);
-    }
-  }
-  const filePath = path.join(UPLOADS_DIR, safe);
-  if (!filePath.startsWith(UPLOADS_DIR) || !fs.existsSync(filePath)) return null;
-  return fs.promises.readFile(filePath);
-}
-
-async function deleteUploadFile(storedName) {
-  const safe = path.basename(storedName);
-  if (USE_REMOTE_STORE) {
-    try {
-      const { del } = getBlob();
-      await del(`${BLOB_UPLOAD_PREFIX}${safe}`);
-    } catch (err) {
-      console.error('Blob delete error:', err.message);
-    }
-  }
-  const target = path.join(UPLOADS_DIR, safe);
-  if (target.startsWith(UPLOADS_DIR) && fs.existsSync(target)) {
-    fs.unlinkSync(target);
-  }
-}
-
-async function createSampleOfferLetterIfEmpty() {
+function createSampleOfferLetterIfEmpty() {
   const portfolio = readPortfolio();
   if (portfolio.documents.length > 0) return;
 
@@ -436,7 +260,8 @@ async function createSampleOfferLetterIfEmpty() {
   <text x="710" y="988" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#8b6f35">SAMPLE SLOT</text>
 </svg>`;
 
-  await saveUploadFile(storedName, sampleSvg, 'image/svg+xml');
+  const filePath = path.join(UPLOADS_DIR, storedName);
+  fs.writeFileSync(filePath, sampleSvg, 'utf8');
 
   portfolio.documents.push({
     id: 'doc-sample-1',
@@ -452,7 +277,7 @@ async function createSampleOfferLetterIfEmpty() {
     uploadedAt: new Date().toISOString()
   });
 
-  await writePortfolio(portfolio);
+  writePortfolio(portfolio);
 }
 
 function parseCookies(req) {
@@ -626,7 +451,7 @@ function serveStaticFile(reqPath, res) {
 
 ensureDirs();
 let authConfig = ensureAuthConfig();
-createSampleOfferLetterIfEmpty().catch((err) => console.error('Sample doc init error:', err.message));
+createSampleOfferLetterIfEmpty();
 
 // ---- GITHUB PROXY (cached, optional token) ----
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN || '';
@@ -734,12 +559,11 @@ async function buildGitHubPayload() {
   };
 }
 
-const requestHandler = async (req, res) => {
+const server = http.createServer(async (req, res) => {
   try {
     const parsedUrl = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
     const pathname = decodeURIComponent(parsedUrl.pathname);
     const method = req.method.toUpperCase();
-    await ensureRemoteData();
     const isOwner = isOwnerRequest(req, authConfig);
 
     // ---- AUTH ENDPOINTS ----
@@ -783,7 +607,7 @@ const requestHandler = async (req, res) => {
         hash,
         updatedAt: new Date().toISOString()
       };
-      await writeAuthConfig();
+      fs.writeFileSync(AUTH_FILE, JSON.stringify(authConfig, null, 2), 'utf8');
       return sendJson(res, 200, { ok: true, message: 'Owner passcode updated.' });
     }
 
@@ -794,7 +618,7 @@ const requestHandler = async (req, res) => {
       const extraHeaders = {};
       if (!cookies.portfolio_visit) {
         portfolio.meta.visits += 1;
-        await writePortfolio(portfolio);
+        writePortfolio(portfolio);
         extraHeaders['Set-Cookie'] = `portfolio_visit=1; Path=/; SameSite=Strict; Max-Age=${60 * 60 * 24 * 30}`;
       }
       return sendJson(res, 200, { ...portfolio, isOwner }, extraHeaders);
@@ -835,7 +659,7 @@ const requestHandler = async (req, res) => {
         quote: String(body.quote ?? portfolio.profile.quote).trim(),
         stats: Array.isArray(body.stats) ? body.stats.slice(0, 4) : portfolio.profile.stats
       };
-      await writePortfolio(portfolio);
+      writePortfolio(portfolio);
       return sendJson(res, 200, portfolio.profile);
     }
 
@@ -857,7 +681,7 @@ const requestHandler = async (req, res) => {
         return sendError(res, 400, 'Role and organization are required.');
       }
       portfolio.experiences.unshift(item);
-      await writePortfolio(portfolio);
+      writePortfolio(portfolio);
       return sendJson(res, 201, item);
     }
 
@@ -870,7 +694,7 @@ const requestHandler = async (req, res) => {
 
       if (method === 'DELETE') {
         portfolio.experiences.splice(idx, 1);
-        await writePortfolio(portfolio);
+        writePortfolio(portfolio);
         return sendJson(res, 200, { deleted: id });
       }
 
@@ -884,7 +708,7 @@ const requestHandler = async (req, res) => {
         type: String(body.type ?? portfolio.experiences[idx].type).trim(),
         summary: String(body.summary ?? portfolio.experiences[idx].summary).trim()
       };
-      await writePortfolio(portfolio);
+      writePortfolio(portfolio);
       return sendJson(res, 200, portfolio.experiences[idx]);
     }
 
@@ -908,7 +732,7 @@ const requestHandler = async (req, res) => {
       };
       if (!item.title) return sendError(res, 400, 'Project title is required.');
       portfolio.projects.unshift(item);
-      await writePortfolio(portfolio);
+      writePortfolio(portfolio);
       return sendJson(res, 201, item);
     }
 
@@ -921,7 +745,7 @@ const requestHandler = async (req, res) => {
 
       if (method === 'DELETE') {
         portfolio.projects.splice(idx, 1);
-        await writePortfolio(portfolio);
+        writePortfolio(portfolio);
         return sendJson(res, 200, { deleted: id });
       }
 
@@ -943,7 +767,7 @@ const requestHandler = async (req, res) => {
         repoUrl: String(body.repoUrl ?? portfolio.projects[idx].repoUrl).trim(),
         featured: body.featured !== undefined ? Boolean(body.featured) : portfolio.projects[idx].featured
       };
-      await writePortfolio(portfolio);
+      writePortfolio(portfolio);
       return sendJson(res, 200, portfolio.projects[idx]);
     }
 
@@ -960,7 +784,7 @@ const requestHandler = async (req, res) => {
       };
       if (!item.name) return sendError(res, 400, 'Skill name is required.');
       portfolio.skills.push(item);
-      await writePortfolio(portfolio);
+      writePortfolio(portfolio);
       return sendJson(res, 201, item);
     }
 
@@ -973,7 +797,7 @@ const requestHandler = async (req, res) => {
 
       if (method === 'DELETE') {
         portfolio.skills.splice(idx, 1);
-        await writePortfolio(portfolio);
+        writePortfolio(portfolio);
         return sendJson(res, 200, { deleted: id });
       }
 
@@ -986,7 +810,7 @@ const requestHandler = async (req, res) => {
           ? Math.min(100, Math.max(10, Number(body.level) || 80))
           : portfolio.skills[idx].level
       };
-      await writePortfolio(portfolio);
+      writePortfolio(portfolio);
       return sendJson(res, 200, portfolio.skills[idx]);
     }
 
@@ -1007,7 +831,7 @@ const requestHandler = async (req, res) => {
       };
       if (!item.title) return sendError(res, 400, 'Post title is required.');
       portfolio.posts.unshift(item);
-      await writePortfolio(portfolio);
+      writePortfolio(portfolio);
       return sendJson(res, 201, item);
     }
 
@@ -1020,7 +844,7 @@ const requestHandler = async (req, res) => {
 
       if (method === 'DELETE') {
         portfolio.posts.splice(idx, 1);
-        await writePortfolio(portfolio);
+        writePortfolio(portfolio);
         return sendJson(res, 200, { deleted: id });
       }
 
@@ -1039,7 +863,7 @@ const requestHandler = async (req, res) => {
         tags: nextTags,
         body: String(body.body ?? portfolio.posts[idx].body).trim()
       };
-      await writePortfolio(portfolio);
+      writePortfolio(portfolio);
       return sendJson(res, 200, portfolio.posts[idx]);
     }
 
@@ -1061,7 +885,7 @@ const requestHandler = async (req, res) => {
       const safeOrig = sanitizeFileName(file.filename);
       const ext = path.extname(safeOrig).toLowerCase();
       const storedName = `${Date.now()}-${crypto.randomUUID().slice(0, 6)}-${safeOrig}`;
-      await saveUploadFile(storedName, file.data, file.mimeType);
+      fs.writeFileSync(path.join(UPLOADS_DIR, storedName), file.data);
 
       const detectedMime = MIME_TYPES[ext] || file.mimeType || 'application/octet-stream';
       const item = {
@@ -1080,7 +904,7 @@ const requestHandler = async (req, res) => {
 
       const portfolio = readPortfolio();
       portfolio.dashboards.unshift(item);
-      await writePortfolio(portfolio);
+      writePortfolio(portfolio);
       return sendJson(res, 201, item);
     }
 
@@ -1094,20 +918,18 @@ const requestHandler = async (req, res) => {
       const dash = portfolio.dashboards.find((d) => d.id === id);
       if (!dash) return sendError(res, 404, 'Dashboard not found.');
 
-      const safeStored = path.basename(dash.storedName);
-      const fileBuf = await readUploadFile(safeStored);
-      if (!fileBuf) {
-        return sendError(res, 404, 'Stored file missing.');
+      const filePath = path.join(UPLOADS_DIR, path.basename(dash.storedName));
+      if (!filePath.startsWith(UPLOADS_DIR) || !fs.existsSync(filePath)) {
+        return sendError(res, 404, 'Stored file missing on disk.');
       }
 
       const dispositionType = isDownload ? 'attachment' : 'inline';
       res.writeHead(200, {
         'Content-Type': dash.mimeType || 'application/octet-stream',
         'Content-Disposition': `${dispositionType}; filename="${sanitizeFileName(dash.originalName)}"`,
-        'X-Content-Type-Options': 'nosniff',
-        'Content-Length': fileBuf.length
+        'X-Content-Type-Options': 'nosniff'
       });
-      return res.end(fileBuf);
+      return fs.createReadStream(filePath).pipe(res);
     }
 
     if (pathname.startsWith('/api/dashboards/') && (method === 'PUT' || method === 'DELETE')) {
@@ -1119,8 +941,11 @@ const requestHandler = async (req, res) => {
 
       if (method === 'DELETE') {
         const [removed] = portfolio.dashboards.splice(idx, 1);
-        await writePortfolio(portfolio);
-        await deleteUploadFile(removed.storedName);
+        writePortfolio(portfolio);
+        const target = path.join(UPLOADS_DIR, path.basename(removed.storedName));
+        if (target.startsWith(UPLOADS_DIR) && fs.existsSync(target)) {
+          fs.unlinkSync(target);
+        }
         return sendJson(res, 200, { deleted: id });
       }
 
@@ -1133,7 +958,7 @@ const requestHandler = async (req, res) => {
         issuedDate: String(body.issuedDate ?? portfolio.dashboards[idx].issuedDate).trim(),
         description: String(body.description ?? portfolio.dashboards[idx].description).trim()
       };
-      await writePortfolio(portfolio);
+      writePortfolio(portfolio);
       return sendJson(res, 200, portfolio.dashboards[idx]);
     }
 
@@ -1155,7 +980,8 @@ const requestHandler = async (req, res) => {
       const safeOrig = sanitizeFileName(file.filename);
       const ext = path.extname(safeOrig).toLowerCase();
       const storedName = `${Date.now()}-${crypto.randomUUID().slice(0, 6)}-${safeOrig}`;
-      await saveUploadFile(storedName, file.data, file.mimeType);
+      const destPath = path.join(UPLOADS_DIR, storedName);
+      fs.writeFileSync(destPath, file.data);
 
       const detectedMime = MIME_TYPES[ext] || file.mimeType || 'application/octet-stream';
       const docItem = {
@@ -1174,7 +1000,7 @@ const requestHandler = async (req, res) => {
 
       const portfolio = readPortfolio();
       portfolio.documents.unshift(docItem);
-      await writePortfolio(portfolio);
+      writePortfolio(portfolio);
       return sendJson(res, 201, docItem);
     }
 
@@ -1189,19 +1015,18 @@ const requestHandler = async (req, res) => {
       if (!doc) return sendError(res, 404, 'Document not found.');
 
       const safeStored = path.basename(doc.storedName);
-      const fileBuf = await readUploadFile(safeStored);
-      if (!fileBuf) {
-        return sendError(res, 404, 'Stored file missing.');
+      const filePath = path.join(UPLOADS_DIR, safeStored);
+      if (!filePath.startsWith(UPLOADS_DIR) || !fs.existsSync(filePath)) {
+        return sendError(res, 404, 'Stored file missing on disk.');
       }
 
       const dispositionType = isDownload ? 'attachment' : 'inline';
       res.writeHead(200, {
         'Content-Type': doc.mimeType || 'application/octet-stream',
         'Content-Disposition': `${dispositionType}; filename="${sanitizeFileName(doc.originalName)}"`,
-        'X-Content-Type-Options': 'nosniff',
-        'Content-Length': fileBuf.length
+        'X-Content-Type-Options': 'nosniff'
       });
-      return res.end(fileBuf);
+      return fs.createReadStream(filePath).pipe(res);
     }
 
     if (pathname.startsWith('/api/files/') && (method === 'PUT' || method === 'DELETE')) {
@@ -1213,8 +1038,11 @@ const requestHandler = async (req, res) => {
 
       if (method === 'DELETE') {
         const [removed] = portfolio.documents.splice(idx, 1);
-        await writePortfolio(portfolio);
-        await deleteUploadFile(removed.storedName);
+        writePortfolio(portfolio);
+        const target = path.join(UPLOADS_DIR, path.basename(removed.storedName));
+        if (target.startsWith(UPLOADS_DIR) && fs.existsSync(target)) {
+          fs.unlinkSync(target);
+        }
         return sendJson(res, 200, { deleted: id });
       }
 
@@ -1227,7 +1055,7 @@ const requestHandler = async (req, res) => {
         issuedDate: String(body.issuedDate ?? portfolio.documents[idx].issuedDate).trim(),
         description: String(body.description ?? portfolio.documents[idx].description).trim()
       };
-      await writePortfolio(portfolio);
+      writePortfolio(portfolio);
       return sendJson(res, 200, portfolio.documents[idx]);
     }
 
@@ -1264,13 +1092,8 @@ const requestHandler = async (req, res) => {
     console.error('Server error:', err);
     return sendError(res, 500, 'Internal server error.');
   }
-};
+});
 
-if (IS_VERCEL) {
-  module.exports = requestHandler;
-} else {
-  const server = http.createServer(requestHandler);
-  server.listen(PORT, '0.0.0.0', () => {
-    console.log(`Portfolio server running at http://0.0.0.0:${PORT}`);
-  });
-}
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`Portfolio server running at http://0.0.0.0:${PORT}`);
+});
