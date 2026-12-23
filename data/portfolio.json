@@ -91,7 +91,7 @@
         "Flask",
         "Frontend"
       ],
-      "liveUrl": "",
+      "liveUrl": "https://radiographicimging.vercel.app/",
       "repoUrl": "https://github.com/njayasree08/RadioGraphicImging",
       "featured": true
     },
