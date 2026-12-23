@@ -2,7 +2,6 @@
   "name": "personal-portfolio",
   "version": "1.0.0",
   "description": "Modern & Classic Personal Portfolio with Owner Edit/Delete Access, Read-Only Viewer Mode, and Document / Internship Offer Letter Vault",
-  "main": "backend.js",
   "scripts": {
     "start": "node backend.js"
   },
